@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Unjuran Kelas & Perabot (Streaming 2026) v1.1</title>
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --ink:#111827;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --accent-soft:#dbeafe;
+  --border:#e5e7eb;
+  --danger:#b91c1c;
+  --success:#15803d;
+  --radius:10px;
+  --shadow:0 8px 20px rgba(15,23,42,0.12);
+  --fs:14px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:var(--fs);
+}
+header{
+  background:linear-gradient(135deg,#1d4ed8,#4f46e5);
+  color:#fff;
+  padding:16px 20px;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+header h1{
+  margin:0 0 4px;
+  font-size:18px;
+}
+header p{
+  margin:0;
+  font-size:12px;
+  opacity:.9;
+}
+header .actions{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+button, input, select{
+  font-family:inherit;
+  font-size:inherit;
+}
+button{
+  border-radius:999px;
+  border:1px solid transparent;
+  padding:6px 14px;
+  cursor:pointer;
+  background:var(--accent);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+button.secondary{
+  background:#fff;
+  color:var(--accent);
+  border-color:rgba(255,255,255,0.6);
+}
+button.danger{
+  background:#fee2e2;
+  color:var(--danger);
+  border-color:#fecaca;
+}
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+main{
+  max-width:1200px;
+  margin:16px auto 32px;
+  padding:0 12px;
+}
+.nav-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.nav-tabs button{
+  background:#e5e7eb;
+  color:#374151;
+  border-radius:999px;
+  border:1px solid #d1d5db;
+  padding:6px 14px;
+}
+.nav-tabs button.active{
+  background:#111827;
+  color:#fff;
+  border-color:#111827;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 16px;
+  margin-bottom:16px;
+}
+.card h2{
+  margin:0 0 6px;
+  font-size:16px;
+}
+.card p.desc{
+  margin:0 0 10px;
+  font-size:12px;
+  color:var(--muted);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+  margin-bottom:10px;
+}
+.stat{
+  padding:10px;
+  border-radius:8px;
+  background:var(--accent-soft);
+  color:#1e3a8a;
+  font-size:12px;
+}
+.stat strong{
+  display:block;
+  font-size:18px;
+  margin-bottom:2px;
+}
+.table-wrapper{
+  width:100%;
+  overflow:auto;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:4px 6px;
+  text-align:left;
+  white-space:nowrap;
+}
+th{
+  background:#f3f4f6;
+  font-weight:600;
+}
+tr:nth-child(even){
+  background:#f9fafb;
+}
+input[type="number"], input[type="text"], select{
+  width:100%;
+  padding:4px 6px;
+  border-radius:6px;
+  border:1px solid #d1d5db;
+  background:#fff;
+}
+input[type="number"]:focus, input[type="text"]:focus, select:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px rgba(37,99,235,0.3);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:11px;
+}
+.badge.defisit{
+  background:#fee2e2;
+  color:var(--danger);
+}
+.badge.lebihan{
+  background:#dcfce7;
+  color:var(--success);
+}
+.badge.ok{
+  background:#e5e7eb;
+  color:#374151;
+}
+.section{
+  display:none;
+}
+.section.active{
+  display:block;
+}
+.info{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+@media print{
+  header, .nav-tabs, .no-print{
+    display:none!important;
+  }
+  main{
+    margin:0;
+    padding:0;
+    max-width:100%;
+  }
+  body{
+    background:#fff;
+  }
+  .card{
+    box-shadow:none;
+    border:1px solid #e5e7eb;
+    border-radius:0;
+    margin-bottom:8px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unjuran Kelas & Perabot — Streaming 2026</h1>
+  <p>Pengurusan unjuran kelas, perabot asas, dan penstriman murid untuk agihan bilik darjah yang lebih terancang.</p>
+  <div class="actions">
+    <button type="button" onclick="window.print()">🖨 Cetak</button>
+    <button type="button" class="secondary" onclick="resetAppConfirm()">🔄 Reset data (kosongkan)</button>
+  </div>
+</header>
+
+<main>
+  <div class="nav-tabs no-print">
+    <button type="button" class="active" data-tab="overview" onclick="switchTab('overview', this)">Ringkasan</button>
+    <button type="button" data-tab="classes" onclick="switchTab('classes', this)">Unjuran Kelas</button>
+    <button type="button" data-tab="furniture" onclick="switchTab('furniture', this)">Perabot & Keperluan</button>
+    <button type="button" data-tab="students" onclick="switchTab('students', this)">Murid & Streaming</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" class="section active">
+    <div class="card">
+      <h2>Ringkasan Unjuran & Perabot</h2>
+      <p class="desc">Gambaran menyeluruh tentang bilangan kelas, murid dan keperluan perabot asas mengikut unjuran terkini.</p>
+      <div class="grid" id="overviewStats"></div>
+      <p class="info">
+        Aliran kerja disaran:<br>
+        1. Muat naik CSV murid & jalankan <strong>Auto Streaming</strong>.<br>
+        2. Di tab <strong>Unjuran Kelas</strong>, tekan <strong>📊 Auto unjuran daripada murid</strong>.<br>
+        3. Semak tab <strong>Perabot</strong> untuk lebihan/kekurangan meja & kerusi.
+      </p>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section id="tab-classes" class="section">
+    <div class="card">
+      <h2>Unjuran Kelas & Murid</h2>
+      <p class="desc">
+        Tetapkan unjuran bilangan murid lelaki & perempuan, kapasiti kelas dan tahun.
+        Boleh juga auto isi daripada data murid yang telah distrimkan.
+      </p>
+      <div class="no-print" style="margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="addClassRow()">➕ Tambah Kelas</button>
+        <button type="button" class="secondary" onclick="sortClassesByYear()">↕ Susun ikut Tahun & Nama Kelas</button>
+        <button type="button" class="secondary" onclick="syncUnjuranFromStudents()">📊 Auto unjuran daripada murid</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Bil</th>
+              <th>Tahun</th>
+              <th>Nama Kelas</th>
+              <th>Kapasiti</th>
+              <th>Unjuran L</th>
+              <th>Unjuran P</th>
+              <th>Jumlah Murid</th>
+              <th>Bez. Kapasiti</th>
+              <th class="no-print">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="classTableBody"></tbody>
+        </table>
+      </div>
+      <p class="info">
+        Bez. Kapasiti = Kapasiti − Jumlah Unjuran Murid.  
+        Nilai negatif menandakan unjuran murid melebihi kapasiti kelas.
+      </p>
+    </div>
+  </section>
+
+  <!-- FURNITURE -->
+  <section id="tab-furniture" class="section">
+    <div class="card">
+      <h2>Perabot Asas Kelas</h2>
+      <p class="desc">
+        Masukkan bilangan perabot sedia ada mengikut kelas. Sistem akan tunjukkan lebihan atau kekurangan
+        berdasarkan unjuran murid semasa (1 meja & 1 kerusi per murid, 1 papan putih per kelas).
+      </p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Bil</th>
+              <th>Tahun</th>
+              <th>Nama Kelas</th>
+              <th>Jumlah Unjuran Murid</th>
+              <th>Meja Sedia Ada</th>
+              <th>Lebihan/Kurang Meja</th>
+              <th>Kerusi Sedia Ada</th>
+              <th>Lebihan/Kurang Kerusi</th>
+              <th>Papan Putih</th>
+              <th>Status Papan Putih</th>
+            </tr>
+          </thead>
+          <tbody id="furnitureTableBody"></tbody>
+        </table>
+      </div>
+      <div class="grid" id="furnitureSummary"></div>
+      <p class="info">
+        Data meja/kerusi yang tuan isi dianggap sebagai <strong>aset sedia ada</strong>.  
+        Bila unjuran murid berubah (contohnya naik tahun), lebihan/kekurangan akan dikira semula
+        tanpa mengubah rekod aset tersebut.
+      </p>
+    </div>
+  </section>
+
+  <!-- STUDENTS -->
+  <section id="tab-students" class="section">
+    <div class="card">
+      <h2>Senarai Murid & Streaming Kelas</h2>
+      <p class="desc">
+        Muat naik senarai murid, gunakan <strong>Auto Streaming</strong> untuk agihan mengikut tahun dan kapasiti kelas,
+        kemudian laraskan secara manual jika perlu.
+      </p>
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+        <div>
+          <label for="studentCsv">Muat naik CSV Murid:</label><br>
+          <input id="studentCsv" type="file" accept=".csv" onchange="handleStudentFile(event)">
+        </div>
+        <button type="button" onclick="autoStreaming()">⚙️ Auto Streaming</button>
+        <button type="button" class="secondary" onclick="downloadStreamingCsv()">⬇️ Muat turun CSV Streaming</button>
+      </div>
+      <p class="info">
+        Format CSV minima: <strong>Nama,Jantina</strong> + salah satu:<br>
+        • <strong>TahunSemasa</strong> (Pra,1,2,...,6) → sistem auto naik tahun untuk 2026; murid Tahun 6 tidak dimasukkan (naik Tingkatan 1).<br>
+        • atau <strong>Tahun</strong> (jika tuan sudah gunakan tahun baharu, sistem tidak ubah).
+        <br>Opsyen tambahan: <strong>Kelas</strong>.
+      </p>
+
+      <div class="table-wrapper" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Bil</th>
+              <th>Nama Murid</th>
+              <th>Jantina</th>
+              <th>Tahun (2026)</th>
+              <th>Kelas (Streaming)</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ringkasan Streaming Mengikut Kelas</h2>
+      <p class="desc">Bilangan murid lelaki dan perempuan yang telah ditetapkan ke setiap kelas.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Bil</th>
+              <th>Tahun</th>
+              <th>Nama Kelas</th>
+              <th>L</th>
+              <th>P</th>
+              <th>Jumlah</th>
+            </tr>
+          </thead>
+          <tbody id="streamSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'app_unjuran_kelas_perabot_streaming_2026_v1';
+
+  var state = {
+    classes: [],
+    students: []
+  };
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var obj = JSON.parse(raw);
+        if(obj && typeof obj === 'object'){
+          state.classes = Array.isArray(obj.classes) ? obj.classes : [];
+          state.students = Array.isArray(obj.students) ? obj.students : [];
+        }
+      }else{
+        state.classes = [
+          makeClass('1','1 SAFa'),
+          makeClass('1','1 MARWA')
+        ];
+      }
+    }catch(e){
+      console.error(e);
+    }
+  }
+
+  function saveState(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderAll();
+  }
+
+  function makeId(){
+    return 'C' + Date.now().toString(36) + Math.random().toString(16).slice(2);
+  }
+
+  function makeClass(tahun, nama){
+    return {
+      id: makeId(),
+      tahun: tahun || '',
+      namaKelas: nama || '',
+      kapasiti: 30,
+      projLelaki: 0,
+      projPerempuan: 0,
+      meja: 0,
+      kerusi: 0,
+      papanPutih: 1
+    };
+  }
+
+  /* TAB SWITCH */
+  window.switchTab = function(tabId, btn){
+    var sections = document.querySelectorAll('.section');
+    sections.forEach(function(sec){sec.classList.remove('active');});
+    var target = document.getElementById('tab-'+tabId);
+    if(target) target.classList.add('active');
+
+    var buttons = document.querySelectorAll('.nav-tabs button');
+    buttons.forEach(function(b){b.classList.remove('active');});
+    if(btn) btn.classList.add('active');
+  };
+
+  /* RESET */
+  window.resetAppConfirm = function(){
+    if(confirm('Reset semua data unjuran kelas, perabot dan murid?')){
+      localStorage.removeItem(STORAGE_KEY);
+      state.classes = [];
+      state.students = [];
+      loadState();
+      renderAll();
+    }
+  };
+
+  /* CLASSES */
+  window.addClassRow = function(){
+    state.classes.push(makeClass('', ''));
+    saveState();
+  };
+
+  window.sortClassesByYear = function(){
+    state.classes.sort(function(a,b){
+      var ta = (a.tahun || '').toString();
+      var tb = (b.tahun || '').toString();
+      if(ta === tb){
+        return (a.namaKelas || '').localeCompare(b.namaKelas || '');
+      }
+      return ta.localeCompare(tb);
+    });
+    saveState();
+  };
+
+  function renderClassTable(){
+    var tbody = document.getElementById('classTableBody');
+    tbody.innerHTML = '';
+    state.classes.forEach(function(c, idx){
+      var tr = document.createElement('tr');
+
+      var tdBil = document.createElement('td');
+      tdBil.textContent = idx+1;
+      tr.appendChild(tdBil);
+
+      function mkInputCell(prop, type){
+        var td = document.createElement('td');
+        var input = document.createElement('input');
+        input.type = type || 'text';
+        input.value = (c[prop] !== undefined && c[prop] !== null) ? c[prop] : '';
+        input.onchange = function(){
+          var val = input.value;
+          if(type === 'number'){
+            val = val === '' ? 0 : parseInt(val,10);
+            if(isNaN(val)) val = 0;
+          }
+          c[prop] = val;
+          saveState();
+        };
+        td.appendChild(input);
+        tr.appendChild(td);
+      }
+
+      mkInputCell('tahun','text');
+      mkInputCell('namaKelas','text');
+      mkInputCell('kapasiti','number');
+      mkInputCell('projLelaki','number');
+      mkInputCell('projPerempuan','number');
+
+      var projTotal = (parseInt(c.projLelaki,10) || 0) + (parseInt(c.projPerempuan,10) || 0);
+      var kapasiti = parseInt(c.kapasiti,10) || 0;
+      var diff = kapasiti - projTotal;
+
+      var tdJumlah = document.createElement('td');
+      tdJumlah.textContent = projTotal;
+      tr.appendChild(tdJumlah);
+
+      var tdBez = document.createElement('td');
+      var span = document.createElement('span');
+      span.className = 'badge ' + (diff < 0 ? 'defisit' : diff > 0 ? 'lebihan' : 'ok');
+      span.textContent = diff;
+      tdBez.appendChild(span);
+      tr.appendChild(tdBez);
+
+      var tdAct = document.createElement('td');
+      tdAct.className = 'no-print';
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'danger';
+      delBtn.textContent = 'Buang';
+      delBtn.onclick = function(){
+        if(confirm('Padam kelas ini?')){
+          state.classes.splice(idx,1);
+          saveState();
+        }
+      };
+      tdAct.appendChild(delBtn);
+      tr.appendChild(tdAct);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* FURNITURE */
+  function renderFurnitureTable(){
+    var tbody = document.getElementById('furnitureTableBody');
+    tbody.innerHTML = '';
+    var totalMejaLebih=0, totalMejaKurang=0, totalKerusiLebih=0, totalKerusiKurang=0;
+
+    state.classes.forEach(function(c, idx){
+      var tr = document.createElement('tr');
+
+      var projTotal = (parseInt(c.projLelaki,10) || 0) + (parseInt(c.projPerempuan,10) || 0);
+      var meja = parseInt(c.meja,10) || 0;
+      var kerusi = parseInt(c.kerusi,10) || 0;
+      var papan = parseInt(c.papanPutih,10) || 0;
+
+      var diffMeja = meja - projTotal;
+      var diffKerusi = kerusi - projTotal;
+
+      if(diffMeja > 0) totalMejaLebih += diffMeja;
+      if(diffMeja < 0) totalMejaKurang += Math.abs(diffMeja);
+      if(diffKerusi > 0) totalKerusiLebih += diffKerusi;
+      if(diffKerusi < 0) totalKerusiKurang += Math.abs(diffKerusi);
+
+      function tdText(txt){
+        var td = document.createElement('td');
+        td.textContent = txt;
+        tr.appendChild(td);
+      }
+
+      tdText(idx+1);
+      tdText(c.tahun || '');
+      tdText(c.namaKelas || '');
+      tdText(projTotal);
+
+      var tdMeja = document.createElement('td');
+      var inMeja = document.createElement('input');
+      inMeja.type = 'number';
+      inMeja.value = meja;
+      inMeja.onchange = function(){
+        var v = parseInt(inMeja.value,10);
+        if(isNaN(v)) v = 0;
+        c.meja = v;
+        saveState();
+      };
+      tdMeja.appendChild(inMeja);
+      tr.appendChild(tdMeja);
+
+      var tdDiffMeja = document.createElement('td');
+      var bm = document.createElement('span');
+      bm.className = 'badge ' + (diffMeja < 0 ? 'defisit' : diffMeja > 0 ? 'lebihan' : 'ok');
+      bm.textContent = diffMeja;
+      tdDiffMeja.appendChild(bm);
+      tr.appendChild(tdDiffMeja);
+
+      var tdKerusi = document.createElement('td');
+      var inKerusi = document.createElement('input');
+      inKerusi.type = 'number';
+      inKerusi.value = kerusi;
+      inKerusi.onchange = function(){
+        var v = parseInt(inKerusi.value,10);
+        if(isNaN(v)) v = 0;
+        c.kerusi = v;
+        saveState();
+      };
+      tdKerusi.appendChild(inKerusi);
+      tr.appendChild(tdKerusi);
+
+      var tdDiffKerusi = document.createElement('td');
+      var bk = document.createElement('span');
+      bk.className = 'badge ' + (diffKerusi < 0 ? 'defisit' : diffKerusi > 0 ? 'lebihan' : 'ok');
+      bk.textContent = diffKerusi;
+      tdDiffKerusi.appendChild(bk);
+      tr.appendChild(tdDiffKerusi);
+
+      var tdPapan = document.createElement('td');
+      var inPapan = document.createElement('input');
+      inPapan.type = 'number';
+      inPapan.value = papan;
+      inPapan.onchange = function(){
+        var v = parseInt(inPapan.value,10);
+        if(isNaN(v)) v = 0;
+        c.papanPutih = v;
+        saveState();
+      };
+      tdPapan.appendChild(inPapan);
+      tr.appendChild(tdPapan);
+
+      var tdStatusPapan = document.createElement('td');
+      var bs = document.createElement('span');
+      if(papan <= 0){
+        bs.className = 'badge defisit';
+        bs.textContent = 'Tiada papan putih';
+      }else if(papan === 1){
+        bs.className = 'badge ok';
+        bs.textContent = 'OK';
+      }else{
+        bs.className = 'badge lebihan';
+        bs.textContent = 'Lebihan x' + (papan-1);
+      }
+      tdStatusPapan.appendChild(bs);
+      tr.appendChild(tdStatusPapan);
+
+      tbody.appendChild(tr);
+    });
+
+    var sumWrap = document.getElementById('furnitureSummary');
+    sumWrap.innerHTML = '';
+
+    function makeStat(val, label){
+      var c = document.createElement('div');
+      c.className = 'stat';
+      c.innerHTML = '<strong>'+val+'</strong>'+label;
+      sumWrap.appendChild(c);
+    }
+    makeStat(totalMejaLebih,'Meja lebihan keseluruhan');
+    makeStat(totalMejaKurang,'Meja kekurangan keseluruhan');
+    makeStat(totalKerusiLebih,'Kerusi lebihan keseluruhan');
+    makeStat(totalKerusiKurang,'Kerusi kekurangan keseluruhan');
+  }
+
+  /* CSV UTIL & PROMOTE TAHUN */
+  function promoteYearLevel(raw){
+    if(raw == null) return '';
+    var s = raw.toString().trim();
+    if(!s) return '';
+    var u = s.toUpperCase();
+
+    if(u.startsWith('PRA')) return '1';
+
+    var n = parseInt(s,10);
+    if(!isNaN(n)){
+      if(n>=1 && n<=5) return String(n+1);
+      if(n>=6) return null; // naik Ting 1, tidak lagi di SK
+    }
+    return s; // fallback
+  }
+
+  function parseCSV(text){
+    var lines = text.split(/\r?\n/).filter(function(l){return l.trim()!=='';});
+    if(!lines.length) return [];
+    var headers = lines[0].split(',').map(function(h){return h.trim();});
+    function idxOf(name){
+      name = name.toLowerCase();
+      for(var i=0;i<headers.length;i++){
+        if(headers[i].toLowerCase() === name) return i;
+      }
+      return -1;
+    }
+    var idxNama = idxOf('nama');
+    var idxJantina = idxOf('jantina');
+    var idxTahun = idxOf('tahun');
+    var idxTahunSemasa = idxOf('tahunsem asa') === -1 ? idxOf('tahunsem a sa') : -1; // dummy, to avoid typo
+    // manual cari TahunSemasa & Tahun_Semasa
+    for(var h=0;h<headers.length;h++){
+      var hh = headers[h].toLowerCase().replace(/\s|_/g,'');
+      if(hh === 'tahunsemula'){}
+    }
+    // cara lebih ringkas:
+    idxTahunSemasa = -1;
+    for(var h2=0;h2<headers.length;h2++){
+      var clean = headers[h2].toLowerCase().replace(/\s|_/g,'');
+      if(clean === 'tahunsemasa'){
+        idxTahunSemasa = h2;
+        break;
+      }
+    }
+    var idxKelas = idxOf('kelas');
+
+    if(idxNama === -1 || idxJantina === -1){
+      alert('Fail CSV mesti ada kolum Nama dan Jantina (tajuk: Nama,Jantina,...)');
+      return [];
+    }
+
+    var students = [];
+    for(var i=1;i<lines.length;i++){
+      var row = lines[i].split(',');
+      if(row.length < 2) continue;
+      var nama = row[idxNama] ? row[idxNama].trim() : '';
+      if(!nama) continue;
+      var j = row[idxJantina] ? row[idxJantina].trim().toUpperCase() : '';
+      if(j === 'L' || j === 'LELAKI') j = 'L';
+      else if(j === 'P' || j === 'PEREMPUAN') j = 'P';
+
+      var tahunBaru = '';
+      if(idxTahunSemasa !== -1 && row[idxTahunSemasa]){
+        var tSem = row[idxTahunSemasa].trim();
+        var promoted = promoteYearLevel(tSem);
+        if(promoted === null) continue; // Tahun 6 -> Ting 1, tidak dimasukkan
+        tahunBaru = promoted || '';
+      }else if(idxTahun !== -1 && row[idxTahun]){
+        tahunBaru = row[idxTahun].trim();
+      }else{
+        tahunBaru = '';
+      }
+
+      var k = idxKelas !== -1 && row[idxKelas] ? row[idxKelas].trim() : '';
+
+      students.push({
+        id: 'S'+i+'_'+Date.now().toString(36),
+        nama: nama,
+        jantina: j,
+        tahun: tahunBaru,
+        kelas: k
+      });
+    }
+    return students;
+  }
+
+  window.handleStudentFile = function(evt){
+    var file = evt.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var text = e.target.result;
+      var list = parseCSV(text);
+      if(list.length){
+        state.students = list;
+        saveState();
+        alert('Berjaya muat naik '+list.length+' murid (selepas tapisan Tahun 6).');
+      }else{
+        alert('Tiada data murid sah ditemui dalam CSV.');
+      }
+    };
+    reader.readAsText(file,'utf-8');
+  };
+
+  /* AUTO STREAMING */
+  window.autoStreaming = function(){
+    if(!state.classes.length){
+      alert('Tiada data kelas. Sila tambah kelas dan unjuran dahulu.');
+      return;
+    }
+    if(!state.students.length){
+      alert('Tiada data murid. Sila muat naik CSV murid dahulu.');
+      return;
+    }
+
+    var yearsMap = {};
+    state.students.forEach(function(s){
+      var t = (s.tahun || '').toString();
+      if(!yearsMap[t]) yearsMap[t] = [];
+      yearsMap[t].push(s);
+    });
+
+    var classesByYear = {};
+    state.classes.forEach(function(c){
+      var ty = (c.tahun || '').toString();
+      if(!classesByYear[ty]) classesByYear[ty] = [];
+      classesByYear[ty].push(c);
+    });
+
+    Object.keys(yearsMap).forEach(function(year){
+      var stuList = yearsMap[year];
+      var clsList = classesByYear[year] || [];
+      if(!clsList.length) return;
+
+      var capacityLeft = {};
+      var countAssigned = {};
+      clsList.forEach(function(cc){
+        var cap = parseInt(cc.kapasiti,10);
+        if(isNaN(cap) || cap < 0) cap = 0;
+        capacityLeft[cc.id] = cap;
+        countAssigned[cc.id] = 0;
+      });
+
+      var boys = [], girls = [];
+      stuList.forEach(function(st){
+        if(st.jantina === 'L') boys.push(st);
+        else if(st.jantina === 'P') girls.push(st);
+        else boys.push(st);
+      });
+
+      function assignList(list){
+        list.forEach(function(st){
+          var bestClass = null;
+          var bestCount = null;
+          clsList.forEach(function(c2){
+            if(capacityLeft[c2.id] > 0){
+              var curCount = countAssigned[c2.id];
+              if(bestClass === null || curCount < bestCount){
+                bestClass = c2;
+                bestCount = curCount;
+              }
+            }
+          });
+          if(bestClass){
+            st.kelas = bestClass.namaKelas || '';
+            capacityLeft[bestClass.id] -= 1;
+            countAssigned[bestClass.id] += 1;
+          }
+        });
+      }
+
+      assignList(boys);
+      assignList(girls);
+    });
+
+    saveState();
+    alert('Auto Streaming selesai. Sila semak dan laraskan jika perlu.');
+  };
+
+  /* STUDENT TABLE */
+  function classesForYear(tahun){
+    var list = state.classes.filter(function(c){
+      return (c.tahun || '').toString() === (tahun || '').toString();
+    });
+    list.sort(function(a,b){
+      return (a.namaKelas||'').localeCompare(b.namaKelas||'');
+    });
+    return list;
+  }
+
+  function renderStudentTable(){
+    var tbody = document.getElementById('studentTableBody');
+    tbody.innerHTML = '';
+    state.students.forEach(function(s, idx){
+      var tr = document.createElement('tr');
+
+      var tdBil = document.createElement('td');
+      tdBil.textContent = idx+1;
+      tr.appendChild(tdBil);
+
+      var tdNama = document.createElement('td');
+      tdNama.textContent = s.nama || '';
+      tr.appendChild(tdNama);
+
+      var tdJ = document.createElement('td');
+      tdJ.textContent = s.jantina || '';
+      tr.appendChild(tdJ);
+
+      var tdT = document.createElement('td');
+      tdT.textContent = s.tahun || '';
+      tr.appendChild(tdT);
+
+      var tdK = document.createElement('td');
+      var tahun = (s.tahun || '').toString();
+      var kelasOptions = classesForYear(tahun);
+      if(kelasOptions.length){
+        var sel = document.createElement('select');
+        var opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = '- Pilih Kelas -';
+        sel.appendChild(opt0);
+        kelasOptions.forEach(function(k){
+          var opt = document.createElement('option');
+          opt.value = k.namaKelas || '';
+          opt.textContent = k.namaKelas || '';
+          sel.appendChild(opt);
+        });
+        sel.value = s.kelas || '';
+        sel.onchange = function(){
+          s.kelas = sel.value;
+          saveState();
+        };
+        tdK.appendChild(sel);
+      }else{
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.value = s.kelas || '';
+        input.placeholder = 'Tiada kelas untuk tahun ini';
+        input.onchange = function(){
+          s.kelas = input.value;
+          saveState();
+        };
+        tdK.appendChild(input);
+      }
+      tr.appendChild(tdK);
+
+      tbody.appendChild(tr);
+    });
+
+    renderStreamingSummary();
+  }
+
+  function renderStreamingSummary(){
+    var tbody = document.getElementById('streamSummaryBody');
+    tbody.innerHTML = '';
+    var map = {};
+    state.students.forEach(function(s){
+      if(!s.kelas) return;
+      var t = (s.tahun || '').toString();
+      var key = t + '|' + s.kelas;
+      if(!map[key]){
+        map[key] = {tahun:t, kelas:s.kelas, L:0, P:0};
+      }
+      if(s.jantina === 'L') map[key].L++;
+      else if(s.jantina === 'P') map[key].P++;
+      else map[key].L++;
+    });
+
+    var keys = Object.keys(map).sort(function(a,b){
+      var ta = map[a].tahun;
+      var tb = map[b].tahun;
+      if(ta === tb) return map[a].kelas.localeCompare(map[b].kelas);
+      return ta.localeCompare(tb);
+    });
+
+    keys.forEach(function(k, idx){
+      var rec = map[k];
+      var tr = document.createElement('tr');
+      function td(text){
+        var td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      }
+      td(idx+1);
+      td(rec.tahun);
+      td(rec.kelas);
+      td(rec.L);
+      td(rec.P);
+      td(rec.L + rec.P);
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* SYNC UNJURAN DARI STUDENTS */
+  window.syncUnjuranFromStudents = function(){
+    if(!state.students.length){
+      alert('Tiada data murid. Sila muat naik CSV & buat streaming dahulu.');
+      return;
+    }
+    var map = {};
+    state.students.forEach(function(s){
+      if(!s.kelas) return;
+      var t = (s.tahun || '').toString();
+      var key = t + '|' + s.kelas;
+      if(!map[key]){
+        map[key] = {tahun:t, kelas:s.kelas, L:0, P:0};
+      }
+      if(s.jantina === 'L') map[key].L++;
+      else if(s.jantina === 'P') map[key].P++;
+      else map[key].L++;
+    });
+
+    var newClasses = [];
+    var used = {};
+
+    Object.keys(map).forEach(function(key){
+      var rec = map[key];
+      var existing = state.classes.find(function(c){
+        return (c.tahun || '').toString() === rec.tahun &&
+               (c.namaKelas || '') === rec.kelas;
+      });
+      if(existing){
+        existing.projLelaki = rec.L;
+        existing.projPerempuan = rec.P;
+        var total = rec.L + rec.P;
+        if((parseInt(existing.kapasiti,10) || 0) < total){
+          existing.kapasiti = total;
+        }
+        newClasses.push(existing);
+      }else{
+        var cls = makeClass(rec.tahun, rec.kelas);
+        cls.projLelaki = rec.L;
+        cls.projPerempuan = rec.P;
+        cls.kapasiti = rec.L + rec.P;
+        newClasses.push(cls);
+      }
+      used[key] = true;
+    });
+
+    // kekalkan kelas lain yang belum digunakan (contoh kelas kosong, kelas khas)
+    state.classes.forEach(function(c){
+      var key = (c.tahun || '').toString() + '|' + (c.namaKelas || '');
+      if(!used[key]) newClasses.push(c);
+    });
+
+    state.classes = newClasses;
+    saveState();
+    alert('Unjuran kelas dikemas kini berdasarkan data murid & streaming.');
+  };
+
+  /* OVERVIEW */
+  function renderOverview(){
+    var wrap = document.getElementById('overviewStats');
+    wrap.innerHTML = '';
+    var totalKelas = state.classes.length;
+    var totalProjMur = 0;
+    var totalCap = 0;
+    var totalLebihMeja = 0;
+    var totalKurangMeja = 0;
+
+    state.classes.forEach(function(c){
+      var pt = (parseInt(c.projLelaki,10)||0) + (parseInt(c.projPerempuan,10)||0);
+      totalProjMur += pt;
+      totalCap += (parseInt(c.kapasiti,10)||0);
+      var meja = parseInt(c.meja,10) || 0;
+      var diffM = meja - pt;
+      if(diffM > 0) totalLebihMeja += diffM;
+      if(diffM < 0) totalKurangMeja += Math.abs(diffM);
+    });
+
+    var totalMuridStreaming = state.students.length;
+
+    function mk(val, label){
+      var card = document.createElement('div');
+      card.className = 'stat';
+      card.innerHTML = '<strong>'+val+'</strong>'+label;
+      wrap.appendChild(card);
+    }
+    mk(totalKelas,'Jumlah kelas dalam unjuran');
+    mk(totalProjMur,'Unjuran jumlah murid semua kelas');
+    mk(totalCap,'Jumlah kapasiti maksimum semua kelas');
+    mk(totalMuridStreaming,'Murid dalam senarai streaming (2026)');
+    mk(totalLebihMeja,'Anggaran meja lebihan untuk diagih semula');
+    mk(totalKurangMeja,'Anggaran kekurangan meja berbanding unjuran murid');
+  }
+
+  /* DOWNLOAD CSV STREAMING */
+  window.downloadStreamingCsv = function(){
+    if(!state.students.length){
+      alert('Tiada data murid untuk dimuat turun.');
+      return;
+    }
+    var rows = [];
+    rows.push(['Nama','Jantina','Tahun','Kelas']);
+    state.students.forEach(function(s){
+      rows.push([s.nama || '', s.jantina || '', s.tahun || '', s.kelas || '']);
+    });
+    var csv = rows.map(function(r){
+      return r.map(function(v){
+        v = v==null ? '' : String(v);
+        if(v.indexOf(',') !== -1 || v.indexOf('"') !== -1){
+          v = '"' + v.replace(/"/g,'""') + '"';
+        }
+        return v;
+      }).join(',');
+    }).join('\r\n');
+
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'streaming_murid_2026.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  function renderAll(){
+    renderClassTable();
+    renderFurnitureTable();
+    renderStudentTable();
+    renderOverview();
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    loadState();
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>
